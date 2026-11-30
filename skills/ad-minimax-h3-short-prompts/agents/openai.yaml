@@ -1,0 +1,4 @@
+interface:
+  display_name: "ad-minimax-h3-short-prompts｜H3 全能参考分镜"
+  short_description: "将剧本和参考素材转成海螺 H3 中文提示词或 Ref2VA 六段式分镜"
+  default_prompt: "使用 $ad-minimax-h3-short-prompts 将我的剧本转换为海螺 H3 全能参考提示词，先确认中文或英文，默认跟随当前对话语言，保留台词和跨段站位。"

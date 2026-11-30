@@ -1,6 +1,6 @@
 # AI Drama Creator
 
-中文 AI 漫剧创作技能包：从短篇、网文或长篇小说出发，完成正式剧本、视觉资产提取与 Seedance 分镜提示词；打斗场景自动使用通用或玄幻打戏知识推理。
+中文 AI 漫剧创作技能包：从短篇、网文或长篇小说出发，完成正式剧本、视觉资产提取与 Seedance 或 MiniMax H3 分镜提示词；打斗场景自动使用通用或玄幻打戏知识推理。
 
 ## 技能组成
 
@@ -10,14 +10,15 @@
 | [ad-novel-to-screenplay](skills/ad-novel-to-screenplay/SKILL.md) | 小说改编，按实际篇幅组织阅读、分集与正式剧本 |
 | [ad-asset-engine](skills/ad-asset-engine/SKILL.md) | 人物、场景、道具及群体资产，生图提示词与素材接线单 |
 | [ad-seedance25-shot-prompts](skills/ad-seedance25-shot-prompts/SKILL.md) | 保留动作、对白、旁白，输出15秒／30秒分镜提示词 |
+| [ad-minimax-h3-short-prompts](skills/ad-minimax-h3-short-prompts/SKILL.md) | 海螺 H3 中文全能参考及 Ref2VA 六段式分镜 |
 | [ad-combat-engine](skills/ad-combat-engine/SKILL.md) | 写实、武侠与物理动作的发力、攻防反馈、机位设计 |
 | [ad-xuanhuan-engine](skills/ad-xuanhuan-engine/SKILL.md) | 玄幻术法、飞剑、法阵、法相、巨兽与大场面设计 |
 
-专业技能统一以 `ad-` 开头，入口按指定保留 `drama-creator`。五个专业技能可独立使用；总控需要它们与自己处于同一父目录。
+专业技能统一以 `ad-` 开头，入口按指定保留 `drama-creator`。六个专业技能可独立使用；总控需要它们与自己处于同一父目录。
 
 ## 克隆安装
 
-首次安装时，将仓库克隆到本地，再把六个技能链接到 Codex 技能目录。
+首次安装时，将仓库克隆到本地，再把七个技能链接到 Codex 技能目录。
 
 ```bash
 mkdir -p ~/.agents/skills ~/.codex/skills
@@ -41,14 +42,14 @@ git -C ~/.agents/skills/ai-drama-creator pull --ff-only
 全流程：
 
 ```text
-使用 $drama-creator，将我提供的小说改编成AI漫剧，完成剧本、资产提取和30秒版分镜提示词。
+使用 $drama-creator，将我提供的小说改编成AI漫剧，完成剧本、资产提取和 Seedance 30 秒版分镜提示词。
 画风沿用3D国漫CG，保留原著人物、主线和结局。
 ```
 
 从已有成果继续：
 
 ```text
-使用 $drama-creator，读取已有八集剧本，从资产提取继续，最后输出15秒版分镜提示词。
+使用 $drama-creator，读取已有八集剧本，从资产提取继续，最后输出 Seedance 15 秒版分镜提示词。
 ```
 
 只处理一个环节：
@@ -57,7 +58,17 @@ git -C ~/.agents/skills/ai-drama-creator pull --ff-only
 使用 $ad-asset-engine，为这个剧本提取人物、场景和道具，输出生图提示词与素材接线单。
 ```
 
-没有明确选择分镜时长时会先询问15秒、30秒或两版；用户答复前可读取材料、写剧本和提资产，不先排依赖时长的镜头。单集剧本可长于30秒，最终拆成多个已确认时长的片段。
+未明确指定或沿用项目模型时，总控先询问选 Seedance 还是 MiniMax H3。
+
+选择 Seedance 且没有明确指定分镜时长时会先询问15秒、30秒或两版；用户答复前可读取材料、写剧本和提资产，不先排依赖时长的镜头。单集剧本可长于30秒，最终拆成多个已确认时长的片段。
+
+使用 MiniMax H3 时，若尚未指定分镜提示词语言，技能会询问中文或英文，并默认采用当前对话语言。
+
+MiniMax H3 全能参考示例
+
+```text
+使用 $drama-creator，按 MiniMax H3 全能参考把这集剧本转为海螺网页中文版。用接线单核对素材，按 H3 的单段时长安排镜头。
+```
 
 ## 工作流与交付约定
 
@@ -79,7 +90,7 @@ Python 3.9及以上，无需额外Python依赖：
 python3 scripts/check.py
 ```
 
-检查包括六个技能的命名、总控引用、相对链接和55项现有测试。检查器验证文本结构、时长或配置；原著覆盖、动作因果、角色一致性和实际出片效果仍需人工核对，不能用测试通过代替成片验证。
+检查包括七个技能的命名、总控引用、相对链接和本地测试。检查器验证文本结构、时长或配置；原著覆盖、动作因果、角色一致性和实际出片效果仍需人工核对，不能用测试通过代替成片验证。
 
 ## 来源
 

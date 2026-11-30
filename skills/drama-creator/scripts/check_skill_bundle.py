@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import re
 
-EXPECTED=('drama-creator','ad-novel-to-screenplay','ad-asset-engine','ad-seedance25-shot-prompts','ad-combat-engine','ad-xuanhuan-engine')
+EXPECTED=('drama-creator','ad-novel-to-screenplay','ad-asset-engine','ad-seedance25-shot-prompts','ad-minimax-h3-short-prompts','ad-combat-engine','ad-xuanhuan-engine')
 
 def validate(bundle):
     errors=[]
@@ -42,7 +42,7 @@ def main():
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2])
     a=p.parse_args();errors=validate(a.root)
     for e in errors:print('FAIL:',e)
-    if not errors:print('PASS: 六个技能的命名、总控路由、UI调用与本地链接有效。创作语义仍需按实际材料核对。')
+    if not errors:print('PASS: 七个技能的命名、总控路由、UI调用与本地链接有效。创作语义仍需按实际材料核对。')
     return int(bool(errors))
 
 if __name__=='__main__':raise SystemExit(main())
