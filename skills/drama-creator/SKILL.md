@@ -1,6 +1,6 @@
 ---
 name: drama-creator
-description: 漫剧创作总控入口。用户要求把小说、梗概或已有剧本继续制作成完整漫剧文本资料时，串联小说改编、人物场景道具资产提取和 Seedance／MiniMax H3 分镜提示词；自动识别打斗场次，调用通用或玄幻打戏技能推理后统一输出。支持从已有阶段继续、局部修改和按模型分段；不运行媒体生产。
+description: 漫剧创作总控入口。用户要求把小说、梗概或已有剧本继续制作成完整漫剧文本资料时，串联小说改编、人物场景道具资产提取、导演分镜设计和 Seedance／MiniMax H3 分镜提示词；自动识别打斗场次，调用通用或玄幻打戏技能推理后统一输出。支持从已有阶段继续、局部修改和按模型分段；不运行媒体生产。
 metadata:
   version: "1.0.0"
 ---
@@ -29,6 +29,7 @@ metadata:
 | 剧本 | [ad-novel-to-screenplay](../ad-novel-to-screenplay/SKILL.md) | 小说／梗概→来源与改编依据、分集规划、可表演的正式剧本；已有剧本直接检查生效版本与连续性 |
 | 原创剧本 | [ad-original-script-engine](../ad-original-script-engine/SKILL.md) | 创意／一句话概念→规模声明、全剧架构、人物圣经、分集大纲、逐集原创剧本；改编路线用上行 |
 | 资产 | [ad-asset-engine](../ad-asset-engine/SKILL.md) | 生效剧本及必要打戏状态→人物、场景、道具／固定群体、图片提示词、素材状态与接线单；默认M1，图片待生成也可继续 |
+| 导演分镜（可选） | [ad-director-storyboard](../ad-director-storyboard/SKILL.md) | 生效剧本→9项交付物：导演分析、视觉风格、人物／场景设定表、标准导演分镜表、模型无关AI视频提示词、首尾帧、连续性检查、三轮质量审核；用户要导演级方案、非 Seedance／H3 模型或需空间调度与首尾帧时启用，分镜表供下行模型分镜复用 |
 | Seedance 分镜 | [ad-seedance25-shot-prompts](../ad-seedance25-shot-prompts/SKILL.md) | 按用户已选的15秒／30秒生成自然语言案例稿 |
 | MiniMax H3 分镜 | [ad-minimax-h3-short-prompts](../ad-minimax-h3-short-prompts/SKILL.md) | 共享生效剧本、资产和动作设计，按 H3 入口分段，由子技能确认中文或英文，默认跟随当前对话语言，再按所选格式交付 |
 
