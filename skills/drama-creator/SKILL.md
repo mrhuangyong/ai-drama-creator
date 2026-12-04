@@ -29,7 +29,7 @@ metadata:
 | 剧本 | [ad-novel-to-screenplay](../ad-novel-to-screenplay/SKILL.md) | 小说／梗概→来源与改编依据、分集规划、可表演的正式剧本；已有剧本直接检查生效版本与连续性 |
 | 原创剧本 | [ad-original-script-engine](../ad-original-script-engine/SKILL.md) | 创意／一句话概念→规模声明、全剧架构、人物圣经、分集大纲、逐集原创剧本；改编路线用上行 |
 | 资产 | [ad-asset-engine](../ad-asset-engine/SKILL.md) | 生效剧本及必要打戏状态→人物、场景、道具／固定群体、图片提示词、素材状态与接线单；默认M1，图片待生成也可继续 |
-| Seedance 分镜 | [ad-seedance25-shot-prompts](../ad-seedance25-shot-prompts/SKILL.md) → [sd25-pe](../sd25-pe/SKILL.md) | 按用户已选的15秒／30秒排镜，成稿后逐段应用官方调优规则，再按原分镜格式校验和交付 |
+| Seedance 分镜 | [ad-seedance25-shot-prompts](../ad-seedance25-shot-prompts/SKILL.md) | 按用户已选的15秒／30秒排镜，逐段调优并交付六区块 `css` 代码块，校验连续整数秒时间轴 |
 | MiniMax H3 分镜 | [ad-minimax-h3-short-prompts](../ad-minimax-h3-short-prompts/SKILL.md) | 共享生效剧本、资产和动作设计，按 H3 入口分段，由子技能确认中文或英文，默认跟随当前对话语言，再按所选格式交付 |
 | 宫格分镜图或预演图（用户要求时） | [ad-storyboard-grid](../ad-storyboard-grid/SKILL.md) | 从生效分镜或剧本本地绘制火柴人／线稿宫格，按阅读顺序附镜号对照 |
 

@@ -9,9 +9,9 @@
 | [drama-creator](skills/drama-creator/SKILL.md) | 总控入口，串联剧本 → 资产 → 分镜，并自动路由打戏 |
 | [ad-novel-to-screenplay](skills/ad-novel-to-screenplay/SKILL.md) | 小说改编，按实际篇幅组织阅读、分集与正式剧本 |
 | [ad-asset-engine](skills/ad-asset-engine/SKILL.md) | 人物、场景、道具及群体资产，生图提示词与素材接线单 |
-| [ad-seedance25-shot-prompts](skills/ad-seedance25-shot-prompts/SKILL.md) | 保留动作、对白、旁白，输出15秒／30秒分镜提示词 |
+| [ad-seedance25-shot-prompts](skills/ad-seedance25-shot-prompts/SKILL.md) | 输出15秒／30秒六区块分镜提示词，声音单列，事件按连续整数秒排程 |
 | [ad-storyboard-grid](skills/ad-storyboard-grid/SKILL.md) | 本地绘制火柴人或线稿宫格，交付可编辑 SVG、PNG 和镜号对照 |
-| [sd25-pe](skills/sd25-pe/SKILL.md) | 火山方舟官方 Seedance 2.5 提示词调优，可独立调用，也由总控在 Seedance 分镜定稿前调用 |
+| [sd25-pe](skills/sd25-pe/SKILL.md) | 火山方舟官方 Seedance 2.5 通用提示词调优，可独立调用 |
 | [ad-minimax-h3-short-prompts](skills/ad-minimax-h3-short-prompts/SKILL.md) | 海螺 H3 中文全能参考及 Ref2VA 六段式分镜 |
 | [ad-combat-engine](skills/ad-combat-engine/SKILL.md) | 写实、武侠与物理动作的发力、攻防反馈、机位设计 |
 | [ad-xuanhuan-engine](skills/ad-xuanhuan-engine/SKILL.md) | 玄幻术法、飞剑、法阵、法相、巨兽与大场面设计 |
@@ -33,7 +33,7 @@ done
 
 如果目标目录已有同名技能，先检查并备份旧版本，再建立对应链接。安装后重新打开会话，使用 `$drama-creator` 启动工作流。
 
-单独调优 Seedance 2.5 提示词时，使用 `$sd25-pe` 并附上原提示词及素材说明。
+调优已有的 Seedance 15 秒／30 秒分镜稿时，使用 `$ad-seedance25-shot-prompts` 并附上原段落及接线单。通用提示词调优可用 `$sd25-pe`。
 
 已按上述方式安装时，更新只需拉取仓库，软链接会指向更新后的技能文件。
 
@@ -85,7 +85,7 @@ MiniMax H3 全能参考示例
 
 1. **剧本**：按实际阅读覆盖整理来源、人物、剧情与分集，再写场景、动作和对白；不把章节摘要当剧本，不为短篇硬凑集数。
 2. **打戏推理与资产**：识别真实攻击、格挡、闪避或施法对抗，按戏型读取打戏规则，梳理必要武器与状态后提取资产；持剑聊天或威胁台词不会自动扩写成战斗。
-3. **分镜提示词**：以生效剧本、资产及动作设计排程，文戏和打戏统一成自然语言案例格式。Seedance 在排镜后用 `sd25-pe` 逐段调优，再按原格式校验时长、语音内容和跨段连续性。
+3. **分镜提示词**：以生效剧本、资产及动作设计排程。Seedance 逐段交付六区块 `css` 代码块，单列声音，按连续整数秒写事件和每段结束状态，并按内部计时稿核对镜头时长和语音预算。
 4. **宫格预演图（按需）**：用 `$ad-storyboard-grid` 绘制火柴人或线稿宫格。宫格如需供 Seedance 参考，则在排镜后绘制、在提示词调优前加入接线单。
 
 人物设定图顶部居中只写角色本名，音色说明与英文标签留在图外。图片尚未生成时，引用仍为待绑定占位，不会冒称已经上传或锁定。

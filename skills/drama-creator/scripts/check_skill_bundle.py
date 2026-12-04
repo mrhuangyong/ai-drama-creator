@@ -36,7 +36,7 @@ def validate(bundle):
     controller=bundle/'drama-creator/SKILL.md'
     if controller.exists():
         s=controller.read_text(encoding='utf-8')
-        for name in supported_skills[1:]:
+        for name in EXPECTED[1:]:
             if '../'+name+'/SKILL.md' not in s:errors.append('总控缺少路由：'+name)
     return errors
 
