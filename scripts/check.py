@@ -6,7 +6,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 SKILLS=ROOT/'skills'
-EXPECTED=('drama-creator','ad-novel-to-screenplay','ad-asset-engine','ad-seedance25-shot-prompts','ad-minimax-h3-short-prompts','ad-combat-engine','ad-xuanhuan-engine')
+EXPECTED=('drama-creator','ad-novel-to-screenplay','ad-asset-engine','ad-seedance25-shot-prompts','ad-minimax-h3-short-prompts','ad-combat-engine','ad-xuanhuan-engine','ad-storyboard-grid','sd25-pe')
 
 def main():
     subprocess.run([sys.executable,str(SKILLS/'drama-creator/scripts/check_skill_bundle.py')],check=True)

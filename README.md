@@ -10,31 +10,42 @@
 | [ad-novel-to-screenplay](skills/ad-novel-to-screenplay/SKILL.md) | 小说改编，按实际篇幅组织阅读、分集与正式剧本 |
 | [ad-asset-engine](skills/ad-asset-engine/SKILL.md) | 人物、场景、道具及群体资产，生图提示词与素材接线单 |
 | [ad-seedance25-shot-prompts](skills/ad-seedance25-shot-prompts/SKILL.md) | 保留动作、对白、旁白，输出15秒／30秒分镜提示词 |
+| [ad-storyboard-grid](skills/ad-storyboard-grid/SKILL.md) | 本地绘制火柴人或线稿宫格，交付可编辑 SVG、PNG 和镜号对照 |
+| [sd25-pe](skills/sd25-pe/SKILL.md) | 火山方舟官方 Seedance 2.5 提示词调优，可独立调用，也由总控在 Seedance 分镜定稿前调用 |
 | [ad-minimax-h3-short-prompts](skills/ad-minimax-h3-short-prompts/SKILL.md) | 海螺 H3 中文全能参考及 Ref2VA 六段式分镜 |
 | [ad-combat-engine](skills/ad-combat-engine/SKILL.md) | 写实、武侠与物理动作的发力、攻防反馈、机位设计 |
 | [ad-xuanhuan-engine](skills/ad-xuanhuan-engine/SKILL.md) | 玄幻术法、飞剑、法阵、法相、巨兽与大场面设计 |
 
-专业技能统一以 `ad-` 开头，入口按指定保留 `drama-creator`。六个专业技能可独立使用；总控需要它们与自己处于同一父目录。
+自研专业技能以 `ad-` 开头，总控入口为 `drama-creator`。第三方技能 `sd25-pe` 保留官方调用名。总控使用的专业技能与总控处于同一父目录。
 
 ## 克隆安装
 
-首次安装时，将仓库克隆到本地，再把七个技能链接到 Codex 技能目录。
+首次安装时，将仓库克隆到本地，再把技能链接到 Codex 技能目录。
 
 ```bash
 mkdir -p ~/.agents/skills ~/.codex/skills
 git clone https://github.com/mrhuangyong/ai-drama-creator.git ~/.agents/skills/ai-drama-creator
 cd ~/.agents/skills/ai-drama-creator
-for skill in skills/drama-creator skills/ad-*; do
+for skill in skills/drama-creator skills/ad-* skills/sd25-pe; do
   ln -s "$PWD/$skill" "$HOME/.codex/skills/${skill##*/}"
 done
 ```
 
 如果目标目录已有同名技能，先检查并备份旧版本，再建立对应链接。安装后重新打开会话，使用 `$drama-creator` 启动工作流。
 
+单独调优 Seedance 2.5 提示词时，使用 `$sd25-pe` 并附上原提示词及素材说明。
+
 已按上述方式安装时，更新只需拉取仓库，软链接会指向更新后的技能文件。
 
 ```bash
 git -C ~/.agents/skills/ai-drama-creator pull --ff-only
+```
+
+已安装旧版时，为新技能补建一次链接。
+
+```bash
+ln -s "$HOME/.agents/skills/ai-drama-creator/skills/sd25-pe" "$HOME/.codex/skills/sd25-pe"
+ln -s "$HOME/.agents/skills/ai-drama-creator/skills/ad-storyboard-grid" "$HOME/.codex/skills/ad-storyboard-grid"
 ```
 
 ## 使用示例
@@ -74,13 +85,14 @@ MiniMax H3 全能参考示例
 
 1. **剧本**：按实际阅读覆盖整理来源、人物、剧情与分集，再写场景、动作和对白；不把章节摘要当剧本，不为短篇硬凑集数。
 2. **打戏推理与资产**：识别真实攻击、格挡、闪避或施法对抗，按戏型读取打戏规则，梳理必要武器与状态后提取资产；持剑聊天或威胁台词不会自动扩写成战斗。
-3. **分镜提示词**：以生效剧本、资产及动作设计排程，文戏和打戏统一成自然语言案例格式，保留语音内容与跨段连续性。
+3. **分镜提示词**：以生效剧本、资产及动作设计排程，文戏和打戏统一成自然语言案例格式。Seedance 在排镜后用 `sd25-pe` 逐段调优，再按原格式校验时长、语音内容和跨段连续性。
+4. **宫格预演图（按需）**：用 `$ad-storyboard-grid` 绘制火柴人或线稿宫格。宫格如需供 Seedance 参考，则在排镜后绘制、在提示词调优前加入接线单。
 
 人物设定图顶部居中只写角色本名，音色说明与英文标签留在图外。图片尚未生成时，引用仍为待绑定占位，不会冒称已经上传或锁定。
 
 通用打戏与玄幻打戏推理保持原文强弱、胜负与伤亡结果；不强迫每场三轮反杀或双方受伤。混合场面共享人物、武器、空间与伤势状态，最后统一由分镜技能排镜和检查语音时长。
 
-默认交付 Markdown 剧本、资产清单及生图提示词、接线单、分集分镜文件与完整合集。技能本身不生成图片、视频、配音，不上传原小说。
+默认交付 Markdown 剧本、资产清单及生图提示词、接线单、分集分镜文件与完整合集。用户要求宫格图时，本地绘制并导出 SVG 或 PNG。原小说和参考资料在本地处理。
 
 ## 本地检查
 
@@ -90,7 +102,7 @@ Python 3.9及以上，无需额外Python依赖：
 python3 scripts/check.py
 ```
 
-检查包括七个技能的命名、总控引用、相对链接和本地测试。检查器验证文本结构、时长或配置；原著覆盖、动作因果、角色一致性和实际出片效果仍需人工核对，不能用测试通过代替成片验证。
+检查包括技能命名、总控引用、相对链接和本地测试。检查器验证文本结构、时长或配置；原著覆盖、动作因果、角色一致性和实际出片效果仍需人工核对，不能用测试通过代替成片验证。
 
 ## 来源
 

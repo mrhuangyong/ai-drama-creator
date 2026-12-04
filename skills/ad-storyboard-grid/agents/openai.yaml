@@ -1,0 +1,4 @@
+interface:
+  display_name: "火柴人与线稿宫格分镜"
+  short_description: "把已有镜头画成火柴人或线稿宫格分镜，保留镜头顺序和场面调度"
+  default_prompt: "使用 $ad-storyboard-grid 把这段分镜画成火柴人宫格图。"
