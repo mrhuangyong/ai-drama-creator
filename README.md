@@ -10,7 +10,7 @@
 | [ad-novel-to-screenplay](skills/ad-novel-to-screenplay/SKILL.md) | 小说改编，按实际篇幅组织阅读、分集与正式剧本 |
 | [ad-asset-engine](skills/ad-asset-engine/SKILL.md) | 人物、场景、道具及群体资产，生图提示词与素材接线单 |
 | [ad-seedance25-shot-prompts](skills/ad-seedance25-shot-prompts/SKILL.md) | 输出15秒／30秒六区块分镜提示词，声音单列，事件按连续整数秒排程 |
-| [ad-storyboard-grid](skills/ad-storyboard-grid/SKILL.md) | 本地绘制火柴人或线稿宫格，交付可编辑 SVG、PNG 和镜号对照 |
+| [ad-storyboard-grid](skills/ad-storyboard-grid/SKILL.md) | 编写火柴人或线稿宫格生图提示词，按请求交付 PNG 和镜号对照 |
 | [sd25-pe](skills/sd25-pe/SKILL.md) | 火山方舟官方 Seedance 2.5 通用提示词调优，可独立调用 |
 | [ad-minimax-h3-short-prompts](skills/ad-minimax-h3-short-prompts/SKILL.md) | 海螺 H3 中文全能参考及 Ref2VA 六段式分镜 |
 | [ad-combat-engine](skills/ad-combat-engine/SKILL.md) | 写实、武侠与物理动作的发力、攻防反馈、机位设计 |
@@ -92,7 +92,7 @@ MiniMax H3 全能参考示例
 
 通用打戏与玄幻打戏推理保持原文强弱、胜负与伤亡结果；不强迫每场三轮反杀或双方受伤。混合场面共享人物、武器、空间与伤势状态，最后统一由分镜技能排镜和检查语音时长。
 
-默认交付 Markdown 剧本、资产清单及生图提示词、接线单、分集分镜文件与完整合集。用户要求宫格图时，本地绘制并导出 SVG 或 PNG。原小说和参考资料在本地处理。
+默认交付 Markdown 剧本、资产清单及生图提示词、接线单、分集分镜文件与完整合集。用户要求实际生成宫格图时，交付 PNG 和镜号对照。原小说在本地处理。
 
 ## 本地检查
 
